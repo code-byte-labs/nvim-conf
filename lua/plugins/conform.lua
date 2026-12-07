@@ -29,8 +29,11 @@ require("conform").setup({
       },
     },
   },
-  format_on_save = {
-    timeout_ms = 1000,
-    lsp_format = "fallback",
-  },
+  format_on_save = function(bufnr)
+    local no_lsp_format = { c = true, cpp = true, objc = true, objcpp = true }
+    return {
+      timeout_ms = 1000,
+      lsp_format = no_lsp_format[vim.bo[bufnr].filetype] and "never" or "fallback",
+    }
+  end,
 })

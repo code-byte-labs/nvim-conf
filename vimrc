@@ -16,7 +16,6 @@ set ruler
 set noswapfile
 set hlsearch
 set laststatus=2
-set guicursor=a:ver25
 set termguicolors
 set cursorline
 set scrolloff=3
