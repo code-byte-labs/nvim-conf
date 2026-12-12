@@ -1,4 +1,5 @@
 set nocompatible
+set autoread
 let neo = has("nvim")
 if !neo
 	call plug#begin('~/.vim/plugged')
