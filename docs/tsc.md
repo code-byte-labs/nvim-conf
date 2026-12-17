@@ -3,7 +3,7 @@
 ## 问题现象
 
 在 `.ts` / `.tsx` 文件中，使用 TypeScript 7（typescript-go 原生移植）的 `tsc --lsp --stdio`
-（客户端名 `tsc`，见 `after/lsp/tsc.lua:75`）触发补全时，
+（客户端 `tsc` 由 `lua/plugins/lsp.lua` 启用）触发补全时，
 偶尔会出现补全结果被错误过滤或插入异常文本的情况。典型的原始数据形如：
 
 ```json

@@ -106,8 +106,7 @@ tar -xvf js-debug-dap-v1.117.0.tar.gz -C "$nvim_data_dir"
 │   │   ├── basedpyright.lua
 │   │   ├── gopls.lua
 │   │   ├── lua_ls.lua
-│   │   ├── ruff.lua
-│   │   └── tsc.lua
+│   │   └── ruff.lua
 │   └── queries/             # 自定义 Treesitter query（折叠/高亮/缩进/注入/局部变量）
 │       ├── css/  ecma/  go/  html/  html_tags/
 │       ├── javascript/  jsx/  typescript/  tsx/
@@ -123,7 +122,7 @@ tar -xvf js-debug-dap-v1.117.0.tar.gz -C "$nvim_data_dir"
 │   │   │   └── <lang>.lua   #   css / html / javascript / json / jsx / less / lua / markup / python / tsx / typescript 等
 │   │   ├── lsp/
 │   │   │   ├── init.lua     #   LSP 通用配置与补丁
-│   │   │   └── tsc.lua      #   TypeScript (tsc) LSP 配置
+│   │   │   └── tsc.lua      #   TypeScript (tsc) 补全补丁
 │   │   └── dap/             # 调试配置
 │   │       ├── init.lua     #   DAP 入口
 │   │       ├── go.lua       #   Go (dlv)
