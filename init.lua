@@ -23,5 +23,5 @@ require("core.lsp")
 -- 自动命令
 require("core.autocmds")
 
--- DAP 调试配置 (Go / Python / JS / Chrome)
+-- DAP 调试配置 (Go / Python / JS / Chrome / Rust)
 require("core.dap")

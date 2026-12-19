@@ -24,7 +24,7 @@
 - C / C++
   需要 `clangd`。
 - Rust
-  需要 `rust-analyzer`；如果还没装工具链，通常一并安装 `rustup`、`rust-src`。
+  需要 `rust-analyzer`；如果还没装工具链，通常一并安装 `rustup`、`rust-src`。DAP 调试需要 `cargo` 和 Neovim 数据目录下的 `codelldb/extension/adapter/codelldb`。
 - Dart
   配置里启用了 `dartls`，只有在你确实开发 Dart / Flutter 时才需要安装 `dart` / `flutter` 并确保 `dartls` 可用。
 
@@ -128,6 +128,7 @@ tar -xvf js-debug-dap-v1.117.0.tar.gz -C "$nvim_data_dir"
 │   │       ├── go.lua       #   Go (dlv)
 │   │       ├── python.lua   #   Python (debugpy)
 │   │       ├── js.lua       #   JavaScript (js-debug)
+│   │       ├── rust.lua     #   Rust (CodeLLDB)
 │   │       ├── ui.lua       #   nvim-dap-ui
 │   │       ├── highlights.lua
 │   │       └── keymaps.lua
@@ -185,6 +186,8 @@ tar -xvf js-debug-dap-v1.117.0.tar.gz -C "$nvim_data_dir"
 | `<leader>ca` | 代码操作 |
 
 ### 调试（DAP）
+
+调试 Rust 时，用 `<leader>db` 设置断点，再按 `<leader>dc` 启动 Cargo 项目中已经构建好的 debug 二进制。项目有多个二进制目标时，优先运行以当前文件为入口的目标，无法唯一确定时会弹出已构建目标的列表。首次生成产物或需要让改动生效时，在项目中执行 `cargo build`。
 
 | 按键 | 功能 |
 | --- | --- |
