@@ -27,6 +27,9 @@
   需要 `rust-analyzer`；如果还没装工具链，通常一并安装 `rustup`、`rust-src`。DAP 调试需要 `cargo` 和 Neovim 数据目录下的 `codelldb/extension/adapter/codelldb`。
 - Dart
   配置里启用了 `dartls`，只有在你确实开发 Dart / Flutter 时才需要安装 `dart` / `flutter` 并确保 `dartls` 可用。
+- Java / Kotlin
+  `intellij-lsp.nvim` 首次启动时自动下载 `intellij-server`，需要 `curl` 和平台解包工具（macOS 使用 `unzip`）。在项目根目录运行 `nvim`，或直接打开 `.java` / `.kt` 文件。项目未配置 JDK 时可以通过 `JAVA_HOME` 指定默认 JDK。
+  首次启动服务时按提示选择地区、阅读并确认 EULA、选择是否共享使用数据，再通过 `:IntellijLspLicense` 激活试用或授权。运行 `:checkhealth intellij-lsp` 查看状态。
 
 另外，这套配置没有使用 `nvim-treesitter` 插件，而是假定 parser 会手动放在 `~/.config/nvim/parser/` 下。若要让折叠、高亮和 `after/queries/*` 里的自定义查询真正生效，需要提前准备对应语言的 Treesitter parser。
 
@@ -136,7 +139,7 @@ tar -xvf js-debug-dap-v1.117.0.tar.gz -C "$nvim_data_dir"
 │       ├── init.lua         #   vim.pack.add 声明插件并加载各模块
 │       ├── nvim-tree.lua
 │       ├── snacks.lua       #   Snacks.picker 等
-│       ├── lsp.lua          #   nvim-lspconfig 配置
+│       ├── lsp.lua          #   nvim-lspconfig / IntelliJ LSP 配置
 │       ├── conform.lua      #   conform.nvim 格式化
 │       └── autotag.lua      #   nvim-ts-autotag
 ```
@@ -185,6 +188,8 @@ tar -xvf js-debug-dap-v1.117.0.tar.gz -C "$nvim_data_dir"
 | `<leader>rn` | 重命名符号 |
 | `<leader>ca` | 代码操作 |
 
+IntelliJ LSP 附加到 Java / Kotlin 缓冲区后，可用 `<leader>jrr` 运行入口、`<leader>jrd` 启动调试、`<leader>jrt` 运行当前测试。
+
 ### 调试（DAP）
 
 调试 Rust 时，用 `<leader>db` 设置断点，再按 `<leader>dc` 启动 Cargo 项目中已经构建好的 debug 二进制。项目有多个二进制目标时，优先运行以当前文件为入口的目标，无法唯一确定时会弹出已构建目标的列表。首次生成产物或需要让改动生效时，在项目中执行 `cargo build`。
@@ -221,6 +226,7 @@ tar -xvf js-debug-dap-v1.117.0.tar.gz -C "$nvim_data_dir"
 - [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) — `nvim-tree`，文件树。
 - [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) — `nvim-lua`，通用工具库。
 - [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) — `neovim` 团队，LSP 配置集合。
+- [intellij-lsp.nvim](https://github.com/JetBrains/intellij-lsp.nvim) — `JetBrains`，Java / Kotlin LSP 和调试支持。
 - [conform.nvim](https://github.com/stevearc/conform.nvim) — `stevearc`，格式化。
 - [diffview.nvim](https://github.com/sindrets/diffview.nvim) — `sindrets`，diff / merge 视图。
 - [baleia.nvim](https://github.com/m00qek/baleia.nvim) — `m00qek`，ANSI 着色。

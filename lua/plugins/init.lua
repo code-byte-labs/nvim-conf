@@ -4,6 +4,7 @@ vim.pack.add({
   { src = "https://github.com/nvim-tree/nvim-tree.lua" },
   { src = "https://github.com/nvim-lua/plenary.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
+  { src = "https://github.com/JetBrains/intellij-lsp.nvim" },
   { src = "https://github.com/stevearc/conform.nvim" },
   { src = "https://github.com/sindrets/diffview.nvim" },
   { src = "https://github.com/m00qek/baleia.nvim" },
