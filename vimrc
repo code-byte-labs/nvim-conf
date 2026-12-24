@@ -20,6 +20,8 @@ set laststatus=2
 set termguicolors
 set cursorline
 set scrolloff=3
+set ignorecase
+set smartcase
 augroup filetypeindent
   autocmd!
   autocmd FileType
